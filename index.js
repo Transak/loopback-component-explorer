@@ -32,6 +32,10 @@ explorer.routes = routes;
 
 function explorer(loopbackApplication, options) {
   options = _defaults({}, options, {mountPath: '/explorer'});
+  if (options.disabled === true || options.enabled === false) {
+    loopbackApplication.set('loopback-component-explorer', options);
+    return;
+  }
   loopbackApplication.use(
     options.mountPath,
     routes(loopbackApplication, options)
